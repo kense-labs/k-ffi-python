@@ -12,5 +12,11 @@ fn main() {
     let nogil = ffi_python::evaluate_script(vm, "1+1");
     assert(!nogil.ok && nogil.rc == 1);
     assert(ffi_python::python_diagnostic(nogil.rc) == "GIL not held or recursion limit reached");
+    assert(ffi_python::python_diagnostic(99) == "empty or syntactically invalid script");
+    vm.gil_held = true;
+    let emp = ffi_python::evaluate_script(vm, "");
+    assert(!emp.ok && emp.rc == 2);
+    let syn = ffi_python::evaluate_script(vm, "abc");
+    assert(!syn.ok && syn.rc == 2);
     print("E2E OK");
 }
