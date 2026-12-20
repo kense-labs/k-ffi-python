@@ -1,7 +1,7 @@
 namespace ffi_python;
 
 import std;
-import .internal.core;
+import .internal.ffi_python_core;
 
 struct PyRuntime {
     gil_held:  bool = false,
@@ -29,7 +29,7 @@ fn evaluate_script(vm: PyRuntime&, code: const u8[:]) -> EvalResult {
     if code.len == 0 {
         return EvalResult { ok: false, rc: 2, value: 0 };
     }
-    let v = core::eval_simple(code);
+    let v = ffi_python_core::eval_simple(code);
     if v == -999999 {
         return EvalResult { ok: false, rc: 2, value: 0 };
     }

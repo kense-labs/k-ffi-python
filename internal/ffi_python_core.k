@@ -1,4 +1,4 @@
-namespace core;
+namespace ffi_python_core;
 
 import std;
 
