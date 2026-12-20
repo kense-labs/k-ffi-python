@@ -1,6 +1,6 @@
 # k-ffi-python
 
-K1033 · 解释器嵌入 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1033 · 解释器嵌入 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 嵌入式 Python 解释器调用桥，校验 GIL 持有状态、调用栈深度预算与算术脚本求值。
 
@@ -11,7 +11,7 @@ K1033 · 解释器嵌入 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ffi_python;`：
 
 ```sh
-k add kense-labs/k-ffi-python --version "^0.1.0"
+k add kense-labs/k-ffi-python --version "^0.1.1"
 k lock
 k audit
 ```
