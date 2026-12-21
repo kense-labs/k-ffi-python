@@ -3,7 +3,7 @@ namespace ffi_python_core;
 import std;
 
 // Simple integer expression evaluator for "a+b" or "a*b"
-fn eval_simple(code: const u8[:]) -> i64 {
+inline fn eval_simple(code: const u8[:]) -> i64 {
     var a:  i64 = 0;
     var b:  i64 = 0;
     var op: i64 = 0; // 1=+, 2=*

@@ -16,13 +16,13 @@ struct EvalResult {
     value: i64  = 0,
 }
 
-fn python_diagnostic(rc: i64) -> const u8[:] {
+inline fn python_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "GIL not held or recursion limit reached"; }
     return "empty or syntactically invalid script";
 }
 
-fn evaluate_script(vm: PyRuntime&, code: const u8[:]) -> EvalResult {
+inline fn evaluate_script(vm: PyRuntime&, code: const u8[:]) -> EvalResult {
     if !vm.gil_held || vm.depth >= vm.max_depth {
         return EvalResult { ok: false, rc: 1, value: 0 };
     }
